@@ -44,6 +44,7 @@ print(f"stability limit: eta < {2/lam_max:.4f}")
 
 learning_rates = {
     rf"small   ($\eta = 0.1/\lambda_{{\text{{max}}}}$)": 0.1 / lam_max,
+    rf"optimal($\eta = 2.0/(\lambda_{{\text{{max}}}}+\lambda_{{\text{{min}}}})$)": 2 / (lam_max+lam_min),
     rf"moderate($\eta = 1.0/\lambda_{{\text{{max}}}}$)": 1.0 / lam_max,
     rf"large   ($\eta = 1.9/\lambda_{{\text{{max}}}}$)": 1.9 / lam_max,
 }

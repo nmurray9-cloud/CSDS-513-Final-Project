@@ -56,8 +56,8 @@ for label, eta in learning_rates.items():
     print(f"{label}: final J = {hist[-1]:.4f}")
 
 ax.set_xlabel("iteration")
-ax.set_ylabel(rf"objective  $J(\theta)$")
-ax.set_title("Pure gradient descent: objective vs iteration")
+ax.set_ylabel(rf"error  $J(\theta)$")
+ax.set_title("Learning rates with convergence of error")
 ax.set_yscale("log")
 ax.set_yticks([10**4,10**3])
 ax.legend()
@@ -71,6 +71,7 @@ plt.show()
 theta_div, hist_div = gradient_descent(X, y, eta=2.1/lam_max, n_iter=n_iter)
 
 theta_osc, hist_osc = gradient_descent(X,y, eta=1.9/lam_max, n_iter=n_iter)
+
 
 eta_osc = 1.9/lam_max
 eta_div = 2.1/lam_max
@@ -87,14 +88,20 @@ for _ in range(n_iter):
 
 traj_osc = np.array(traj_osc)
 traj_div = np.array(traj_div)
-fig, axes = plt.subplots(1, 2, figsize=(12, 4))
-axes[0].plot(traj_div, 'o-'); axes[0].set_yscale("symlog")
-axes[0].set_title(rf"$\theta_2$ trajectory, $\eta = 2.1/\lambda_{{\text{{max}}}}$  (divergent)")
-axes[0].set_xlabel("iteration"); axes[0].set_ylabel(rf"$\theta_2$")
-
-axes[1].plot(traj_osc, "o-")
-axes[1].set_title(rf"$\theta_2$ trajectory, $\eta = 1.9/\lambda_{{\text{{max}}}}$ (oscillating)")
-axes[1].set_xlabel("iteration")
+fig, ax1 = plt.subplots(figsize=(9, 5))
+ax1.plot(traj_div, 'o-'); ax1.set_yscale("symlog")
+ax1.set_title(rf"$\theta_2$ trajectory, $\eta = 2.1/\lambda_{{\text{{max}}}}$  (divergent)")
+ax1.set_xlabel("iteration"); ax1.set_ylabel(rf"$\theta_2$")
 plt.tight_layout(); plt.show()
 
+fig, ax2 = plt.subplots(figsize=(9,5))
+ax2.plot(traj_osc, "o-")
+ax2.set_title(rf"$\theta_2$ trajectory, $\eta = 1.9/\lambda_{{\text{{max}}}}$ (oscillating)")
+ax2.set_xlabel("iteration"); ax2.set_ylabel(rf"$\theta_2$")
+plt.tight_layout(); plt.show()
 
+fig, ax3 = plt.subplots(figsize=(9,5))
+ax3.plot(hist_div, "-"); ax3.set_yscale('log')
+ax3.set_title(rf"Learning rate with divergence of error, $\eta = 2.1/\lambda_{{\text{{max}}}}$")
+ax3.set_xlabel("iteration"); ax3.set_ylabel(rf"error $J(\theta)$")
+plt.tight_layout(); plt.show()
